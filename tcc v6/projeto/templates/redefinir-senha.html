@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="no-referrer">
+    <title>Definir nova senha</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../static/estilo.css">
+</head>
+<body class="pagina-login pagina-redefinir-senha">
+    <main class="login-container">
+        <section class="login-box">
+            <header class="login-header">
+                <div class="login-logo">
+                    <i class="fas fa-lock" aria-hidden="true"></i>
+                </div>
+                <h1>Definir nova senha</h1>
+                <p class="subtitle">Use o link recebido pelo meio de contato cadastrado para continuar.</p>
+            </header>
+
+            <p class="redefinir-link-invalido" id="aviso-link-redefinicao" role="status">
+                Para redefinir a senha, abra o link enviado ao meio de contato cadastrado.
+            </p>
+
+            <form id="form-nova-senha" hidden>
+                <div class="cadastro-campo">
+                    <label for="nova-senha">Nova senha</label>
+                    <input id="nova-senha" name="nova_senha" type="password" autocomplete="new-password" minlength="8" required>
+                    <small>Use pelo menos 8 caracteres.</small>
+                </div>
+                <div class="cadastro-campo">
+                    <label for="confirmar-nova-senha">Confirme a nova senha</label>
+                    <input id="confirmar-nova-senha" name="confirmar_nova_senha" type="password" autocomplete="new-password" minlength="8" required>
+                </div>
+                <button type="submit" class="login-btn usuario recovery-submit">Salvar nova senha</button>
+                <p class="cadastro-aviso" id="aviso-nova-senha" role="status" aria-live="polite"></p>
+            </form>
+
+            <p class="recuperacao-demonstracao">A redefinição só é segura quando o servidor confirma que o link é válido, foi enviado ao contato cadastrado e ainda não expirou. Essa integração não existe nesta demonstração; nenhuma senha será alterada.</p>
+            <a class="recovery-voltar" href="/login">Voltar ao login</a>
+        </section>
+    </main>
+    <script src="../static/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chats</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../static/estilo.css">
+</head>
+<body class="pagina-chat" data-static-fotos="../static/fotos/">
+
+  <nav>
+    <div class="nav-icons">
+      <button id="btn-user" class="nav-icon-btn nav-user-foto">
+        <img src="https://via.placeholder.com/80/7FE0B0/ffffff?text=U" alt="Usuário">
+      </button>
+      <button id="btn-notif" class="nav-icon-btn nav-notif-btn">
+        <i class="fas fa-bell"></i>
+      </button>
+    </div>
+    <ul>
+      <li><a href="index.html"><i class="fas fa-home"></i> Início</a></li>
+      <li><a href="meupet.html"><i class="fas fa-paw"></i> Meu Pet</a></li>
+      <li><a href="chat.html"><i class="fas fa-comments"></i> Chats</a></li>
+      <li><a href="matches.html"><i class="fas fa-heart"></i> Matches</a></li>
+    </ul>
+  </nav>
+
+  <!-- Área do usuário (mesmo padrão dos outros arquivos) -->
+  <div id="area-user" class="area-user">
+    <button id="btn-fechar-user" class="btn-fechar-user"><i class="fas fa-times"></i></button>
+    <div class="area-user-conteudo" data-server-profile>
+      <img src="https://via.placeholder.com/160/7FE0B0/ffffff?text=Foto" alt="Foto" class="area-user-foto">
+      <h2 class="area-user-nome">{{ session['usuario_nome'] }}</h2>
+      <p class="area-user-email">{{ session['usuario_logado'] }}</p>
+      <div class="area-user-opcoes">
+        <button class="area-user-opcao"><i class="fas fa-user"></i> Meu perfil</button>
+        <button class="area-user-opcao"><i class="fas fa-paw"></i> Meus animais</button>
+        <a class="area-user-opcao" href="/config_usuario.html"><i class="fas fa-cog"></i> Configurações</a>
+        <a href="/logout" class="area-user-opcao area-user-sair"><i class="fas fa-sign-out-alt"></i> Sair</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notificações -->
+  <div id="dropdown-notif" class="notif-dropdown">
+    <h3 class="notif-titulo"><i class="fas fa-bell"></i> Notificações</h3>
+    <p class="notif-texto">Nenhuma notificação recente :(</p>
+    <p class="notif-sub">Ainda não encontramos nenhum animal por perto.<br>Vamos continuar procurando juntos! <i class="fas fa-paw"></i></p>
+  </div>
+
+  <!-- ==================== CHAT ==================== -->
+  <main class="chat-pagina">
+    <aside class="chat-lista" aria-label="Lista de conversas">
+      <h2 class="chat-lista-titulo"><i class="fas fa-comments" aria-hidden="true"></i> Conversas</h2>
+      <p id="chat-status" class="chat-status" role="status" aria-live="polite" hidden></p>
+      <label class="chat-busca-wrapper">
+        <i class="fas fa-search" aria-hidden="true"></i>
+        <span class="sr-only">Buscar conversa</span>
+        <input id="chat-busca" type="search" placeholder="Buscar conversa..." autocomplete="off">
+      </label>
+      <div id="chat-contatos" class="chat-contatos" aria-live="polite"></div>
+    </aside>
+
+    <section class="chat-conversa-box" aria-label="Conversa selecionada">
+      <div class="chat-conversa-vazia" id="chat-vazia">
+        <i class="fas fa-comment-dots" aria-hidden="true"></i>
+        <p>Selecione uma conversa para ver as mensagens</p>
+      </div>
+
+      <div class="chat-conversa-aberta" id="chat-aberta" style="display:none;">
+        <header class="chat-conversa-header" id="chat-header">
+          <div id="chat-header-foto" class="chat-avatar chat-avatar-grande" aria-hidden="true"></div>
+          <div class="chat-header-info">
+            <h2 class="chat-header-nome" id="chat-header-nome"></h2>
+            <span class="chat-header-tipo" id="chat-header-tipo"></span>
+          </div>
+          <i class="fas fa-ellipsis-h chat-header-menu" aria-hidden="true"></i>
+        </header>
+
+        <div class="chat-mensagens" id="chat-mensagens" role="log" aria-label="Mensagens da conversa" aria-live="polite" aria-relevant="additions"></div>
+
+        <footer class="chat-conversa-footer">
+          <div class="chat-dropdown-wrapper">
+            <button id="chat-btn-msg" class="chat-btn-msg" type="button" aria-label="Abrir mensagens prontas" aria-expanded="false">
+              <i class="fas fa-comment-dots" aria-hidden="true"></i>
+            </button>
+            <div class="chat-dropdown-msg" id="chat-dropdown-msg">
+              {% for mensagem in mensagens_prontas %}
+                <button class="chat-msg-opcao" type="button" data-mensagem="{{ mensagem }}">{{ mensagem }}</button>
+              {% endfor %}
+            </div>
+          </div>
+          <span class="chat-prontas-ajuda">Escolha uma mensagem pronta</span>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <script src="../static/script.js"></script>
+</body>
+</html>

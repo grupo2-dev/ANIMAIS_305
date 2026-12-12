@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Meus Animais - ANIMAIS_305</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 40px; background-color: #f4f7f6; color: #333; }
+        h1 { color: #2c3e50; }
+        table { border-collapse: collapse; width: 100%; margin-top: 20px; background-color: white; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background-color: #3498db; color: white; font-weight: bold; }
+        tr:nth-child(even) { background-color: #f9f9f9; }
+        tr:hover { background-color: #f1f1f1; }
+    </style>
+</head>
+<body>
+    <h1>🐾 Painel de Animais (Banco: ANIMAIS_305)</h1>
+    <p>Abaixo estão os dados puxados direto do seu SQL Server.</p>
+    
+    <table id="tabela-animais">
+        <thead>
+            <tr>
+                <!-- Os cabeçalhos vão aparecer aqui pelo JavaScript -->
+            </tr>
+        </thead>
+        <tbody>
+            <!-- As linhas com os animais vão aparecer aqui -->
+        </tbody>
+    </table>
+
+    <script>
+        // Assim que a página abrir, ele chama a nossa API no Python
+        fetch('/api/animais')
+            .then(response => response.json())
+            .then(dados => {
+                const tabelaHead = document.querySelector('#tabela-animais thead tr');
+                const tabelaBody = document.querySelector('#tabela-animais tbody');
+
+                if (dados.length > 0) {
+                    // 1. Cria os cabeçalhos baseados no JSON (id, nome, especie, raca...)
+                    for (let coluna in dados[0]) {
+                        let th = document.createElement('th');
+                        // Deixa a primeira letra maiúscula e tira os underlines (ex: cor_principal -> Cor Principal)
+                        let titulo = coluna.replace('_', ' ');
+                        titulo = titulo.charAt(0).toUpperCase() + titulo.slice(1);
+                        th.textContent = titulo;
+                        tabelaHead.appendChild(th);
+                    }
+
+                    // 2. Preenche as linhas com os dados do Thor, Mel, etc.
+                    dados.forEach(animal => {
+                        let tr = document.createElement('tr');
+                        for (let coluna in animal) {
+                            let td = document.createElement('td');
+                            // Se o valor for nulo, mostra um traço
+                            td.textContent = animal[coluna] !== null ? animal[coluna] : '-';
+                            tr.appendChild(td);
+                        }
+                        tabelaBody.appendChild(tr);
+                    });
+                } else {
+                    tabelaBody.innerHTML = '<tr><td colspan="100">A tabela está vazia.</td></tr>';
+                }
+            })
+            .catch(erro => {
+                console.error('Erro:', erro);
+                document.querySelector('#tabela-animais tbody').innerHTML = 
+                    '<tr><td colspan="100" style="color:red;">Erro ao carregar os dados.</td></tr>';
+            });
+    </script>
+</body>
+</html>
