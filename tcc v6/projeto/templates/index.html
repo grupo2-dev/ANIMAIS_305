@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ajuda a Encontrar Animais</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="../static/estilo.css">
+</head>
+<body data-static-fotos="../static/fotos/" data-visitante="{{ 'true' if session.get('visitante') else 'false' }}">
+
+  <nav>
+    <div class="nav-icons">
+      <button id="btn-user" class="nav-icon-btn nav-user-foto">
+        <img src="https://via.placeholder.com/80/F2778B/ffffff?text=U" alt="Usuário">
+      </button>
+      {% if not session.get('visitante') %}
+        <button id="btn-notif" class="nav-icon-btn nav-notif-btn">
+          <i class="fas fa-bell"></i>
+        </button>
+      {% endif %}
+    </div>
+
+    <ul>
+      <li><a href="index.html"><i class="fas fa-home"></i> Início</a></li>
+      {% if session.get('visitante') %}
+        <li><a href="/login"><i class="fas fa-user"></i> Entrar ou criar conta</a></li>
+      {% else %}
+        <li><a href="meupet.html"><i class="fas fa-paw"></i> Meu Pet</a></li>
+        <li><a href="chat.html"><i class="fas fa-comments"></i> Chats</a></li>
+        <li><a href="matches.html"><i class="fa-solid fa-magnifying-glass"></i> Matches</a></li>
+      {% endif %}
+    </ul>
+  </nav>
+
+  <!-- user area fullscreen -->
+  <div id="area-user" class="area-user">
+    <button id="btn-fechar-user" class="btn-fechar-user"><i class="fas fa-times"></i></button>
+    <div class="area-user-conteudo" data-server-profile>
+      <img src="https://via.placeholder.com/160/F2778B/ffffff?text=Foto" alt="Foto do usuário" class="area-user-foto">
+      <h2 class="area-user-nome">{{ session.get('usuario_nome', 'Visitante') }}</h2>
+      <p class="area-user-email">{{ session.get('usuario_logado', 'Navegação sem conta') }}</p>
+      <div class="area-user-opcoes">
+        {% if session.get('visitante') %}
+          <a class="area-user-opcao" href="/login">
+            <i class="fas fa-user"></i> Entrar ou criar conta
+          </a>
+        {% else %}
+          <button class="area-user-opcao" onclick="window.location.href='meupet.html'">
+            <i class="fas fa-paw"></i> Meus animais
+          </button>
+          <button class="area-user-opcao" onclick="window.location.href='chat.html'">
+            <i class="fas fa-comments"></i> Minhas conversas
+          </button>
+          <a class="area-user-opcao" href="/config_usuario.html">
+            <i class="fas fa-cog"></i> Configurações
+          </a>
+          <a href="/logout" class="area-user-opcao area-user-sair" style="text-decoration: none;">
+            <i class="fas fa-sign-out-alt"></i> Sair
+          </a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <!-- notif dropdown -->
+  <div id="dropdown-notif" class="notif-dropdown">
+    <h3 class="notif-titulo"><i class="fas fa-bell"></i> Notificações</h3>
+    <p class="notif-texto">Nenhuma notificação recente :(</p>
+    <p class="notif-sub">Ainda não encontramos nenhum animal por perto. Vamos continuar procurando juntos! <i class="fas fa-paw"></i></p>
+  </div>
+
+  <main class="inicio-container">
+
+    <!-- hero -->
+    <section class="destaque-cadastro">
+      <h2 class="destaque-titulo">Encontrou ou perdeu um animal?</h2>
+      <p class="destaque-sub">Cadastre ou pesquise pelo nome dele no sistema.</p>
+
+      <div class="destaque-acoes">
+        <div class="destaque-busca-wrapper">
+          <i class="fas fa-search destaque-busca-icon"></i>
+          <input type="text" id="busca-inicio" class="destaque-busca" placeholder="Pesquisar pelo nome do animal...">
+        </div>
+
+        {% if session.get('visitante') %}
+          <a href="/login" class="destaque-btn">
+            <i class="fas fa-user-plus"></i> Crie uma conta para anunciar
+          </a>
+        {% else %}
+          <div class="dropdown-cadastro">
+            <button id="btn-cadastro-hero" class="destaque-btn">
+              <i class="fas fa-plus"></i> Cadastrar Animal
+            </button>
+            <div id="cadastro-opcoes" class="cadastro-opcoes">
+              <a href="cadastraranimal.html?tipo=encontrado&origem=index" class="cadastro-opcao">
+                <i class="fas fa-hand-holding-heart"></i>
+                <div>
+                  <strong>Encontrei um animal</strong>
+                  <span>Cadastrar como encontrado</span>
+                </div>
+              </a>
+              <a href="cadastraranimal.html?tipo=desaparecido&origem=index" class="cadastro-opcao">
+                <i class="fas fa-search"></i>
+                <div>
+                  <strong>Perdi um animal</strong>
+                  <span>Cadastrar como desaparecido</span>
+                </div>
+              </a>
+            </div>
+          </div>
+        {% endif %}
+      </div>
+      </a>
+    </section>
+
+    <h1 class="titulo-secao">Últimos desaparecimentos</h1>
+
+    <div class="filtros-inicio">
+      <button class="filtro-opcao ativo" data-filtro="todos">Todos</button>
+      <button class="filtro-opcao" data-filtro="gato">Gatos</button>
+      <button class="filtro-opcao" data-filtro="cachorro">Cachorros</button>
+      <button class="filtro-opcao" data-filtro="perto">Perto de mim</button>
+      <button class="filtro-opcao" data-filtro="recente">Últimas 24 horas</button>
+    </div>
+
+    <div id="grid-animais" class="grid-animais"></div>
+    
+    <div class="ver-mais-wrapper">
+      <button id="btn-ver-mais" class="btn-ver-mais"><i class="fas fa-paw"></i> Ver mais animais</button>
+    </div>
+    
+    <div class="mensagem-motivacional">
+      <p class="mensagem-texto" id="mensagem-motivacional"></p>
+    </div>
+  </main>
+  
+
+  <script src="../static/script.js"></script>
+
+</body>
+</html>

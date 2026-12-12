@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Animais Desaparecidos</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../static/estilo.css">
+</head>
+<body class="pagina-login pagina-login-principal">
+
+    <div class="login-container">
+        <main class="login-box">
+            <div class="login-header">
+                <div class="login-logo">
+                    <i class="fas fa-paw"></i>
+                </div>
+                <h1>Antes de começarmos...</h1>
+                <p class="subtitle">Explore o site sem conta. Para cadastrar um animal, crie uma conta de usuário.</p>
+            </div>
+
+            <div class="login-opcoes">
+
+                <!-- ===== USUÁRIO (rosa) ===== -->
+                <div class="login-opcao usuario" id="opcao-usuario">
+                    <div class="login-foto" aria-hidden="true">
+                        <i class="fas fa-user login-avatar-symbol"></i>
+                    </div>
+                    <h2>Usuário</h2>
+                    <p class="login-desc">Acesse como pessoa física</p>
+                    <button type="button" class="login-btn usuario" id="btn-abrir-cadastro" aria-expanded="false" aria-controls="formulario-cadastro">
+                        <i class="fas fa-user-plus"></i> Criar conta ou entrar
+                    </button>
+                </div>
+
+                <!-- ===== ONG (laranja — mantida) ===== -->
+                <div class="login-opcao ong" id="opcao-ong">
+                    <div class="login-foto" aria-hidden="true">
+                        <i class="fas fa-house login-avatar-symbol"></i>
+                    </div>
+                    <h2>ONG</h2>
+                    <p class="login-desc">Acesse como organização</p>
+                    <button type="button" class="login-btn ong" id="btn-abrir-cadastro-ong" aria-expanded="false" aria-controls="formulario-cadastro-ong">
+                        <i class="fas fa-house" aria-hidden="true"></i> Entrar ou cadastrar ONG
+                    </button>
+                </div>
+
+            </div>
+
+            <a class="continuar-visitante" href="/visitar">Continuar como visitante</a>
+
+            <section class="cadastro-formulario" id="formulario-cadastro" hidden>
+                <button type="button" class="btn-voltar-opcoes" id="btn-voltar-opcoes">
+                    <i class="fas fa-arrow-left" aria-hidden="true"></i> Voltar às opções
+                </button>
+                <h2 id="titulo-formulario-usuario">Criar conta de usuário</h2>
+                <p class="cadastro-intro" id="texto-formulario-usuario">Crie uma conta para salvar seus dados no banco. A senha é armazenada protegida por hash.</p>
+                <form id="form-cadastro-usuario" action="/criar-conta" method="post">
+                    <input type="hidden" name="papel" value="usuario">
+                    <div class="cadastro-campos">
+                        <div class="cadastro-campo" data-user-registration-only>
+                            <label for="cadastro-nome">Nome de usuário</label>
+                            <input id="cadastro-nome" name="nome" type="text" autocomplete="username" required>
+                        </div>
+                        <div class="cadastro-campo" data-user-registration-only>
+                            <label for="cadastro-telefone">Número de telefone</label>
+                            <input id="cadastro-telefone" name="telefone" type="tel" autocomplete="tel" inputmode="tel" required>
+                        </div>
+                        <div class="cadastro-campo">
+                            <label for="cadastro-email">E-mail</label>
+                            <input id="cadastro-email" name="email" type="email" autocomplete="email" required>
+                        </div>
+                        <div class="cadastro-campo">
+                            <label for="cadastro-senha">Senha</label>
+                            <input id="cadastro-senha" name="senha" type="password" autocomplete="new-password" minlength="8" required>
+                            <small>Use pelo menos 8 caracteres.</small>
+                        </div>
+                    </div>
+
+                    <div class="consentimento-lgpd">
+                        <input id="aceite-privacidade" name="aceite_privacidade" type="checkbox" required>
+                        <div>
+                            <label for="aceite-privacidade">Li e aceito os termos e a política de privacidade e autorizo o tratamento descrito.</label>
+                            <button type="button" class="link-termos" id="btn-abrir-termos">Ver termos e política de privacidade</button>
+                        </div>
+                    </div>
+                    <button type="submit" id="btn-enviar-usuario" class="login-btn usuario cadastro-submit">Criar conta</button>
+                    <p class="cadastro-aviso" id="aviso-cadastro" role="status" aria-live="polite"></p>
+                    <p class="cadastro-recuperacao"><a href="/recuperar-senha.html">Esqueci minha senha</a></p>
+                    <button type="button" class="link-termos" id="btn-alternar-entrar">Já tenho conta; entrar</button>
+                </form>
+            </section>
+
+            <section class="cadastro-formulario" id="formulario-cadastro-ong" hidden>
+                <button type="button" class="btn-voltar-opcoes" id="btn-voltar-opcoes-ong">
+                    <i class="fas fa-arrow-left" aria-hidden="true"></i> Voltar às opções
+                </button>
+                <h2 id="titulo-formulario-ong">Criar conta de ONG</h2>
+                <p class="cadastro-intro" id="texto-formulario-ong">Os dados da ONG serão salvos no banco e enviados para aprovação. A senha será armazenada protegida por hash.</p>
+                <form id="form-cadastro-ong" action="/criar-conta" method="post">
+                    <input type="hidden" name="papel" value="ong">
+                    <div class="cadastro-campos">
+                        <div class="cadastro-campo" data-ong-registration-only>
+                            <label for="ong-nome">Nome da ONG</label>
+                            <input id="ong-nome" name="nome" type="text" autocomplete="organization" required>
+                        </div>
+                        <div class="cadastro-campo" data-ong-registration-only>
+                            <label for="ong-cnpj">CNPJ</label>
+                            <input id="ong-cnpj" name="cnpj" type="text" inputmode="numeric" placeholder="00.000.000/0000-00" required>
+                        </div>
+                        <div class="cadastro-campo" data-ong-registration-only>
+                            <label for="ong-endereco">Endereço</label>
+                            <input id="ong-endereco" name="endereco" type="text" autocomplete="street-address" required>
+                        </div>
+                        <div class="cadastro-campo" data-ong-registration-only>
+                            <label for="ong-telefone">Telefone</label>
+                            <input id="ong-telefone" name="telefone" type="tel" autocomplete="tel" inputmode="tel" required>
+                        </div>
+                        <div class="cadastro-campo">
+                            <label for="ong-email">E-mail</label>
+                            <input id="ong-email" name="email" type="email" autocomplete="email" required>
+                        </div>
+                        <div class="cadastro-campo">
+                            <label for="ong-senha">Senha</label>
+                            <input id="ong-senha" name="senha" type="password" autocomplete="new-password" minlength="8" required>
+                            <small>Use pelo menos 8 caracteres.</small>
+                        </div>
+                    </div>
+
+                    <div class="consentimento-lgpd" id="consentimento-ong">
+                        <input id="aceite-privacidade-ong" name="aceite_privacidade" type="checkbox" required>
+                        <div>
+                            <label for="aceite-privacidade-ong">Li e aceito os termos e a política de privacidade e autorizo o tratamento descrito.</label>
+                            <button type="button" class="link-termos" id="btn-abrir-termos-ong">Ver termos e política de privacidade</button>
+                        </div>
+                    </div>
+                    <button type="submit" class="login-btn ong cadastro-submit">Enviar cadastro para aprovação</button>
+                    <p class="cadastro-aviso" id="aviso-cadastro-ong" role="status" aria-live="polite"></p>
+                    <p class="cadastro-recuperacao"><a href="/recuperar-senha.html">Esqueci minha senha</a></p>
+                    <button type="button" class="link-termos" id="btn-alternar-entrar-ong">Já tenho conta de ONG; entrar</button>
+                </form>
+            </section>
+        </main>
+
+        <aside class="login-info" aria-labelledby="login-info-titulo">
+            <p class="login-info-selo"><i class="fas fa-heart" aria-hidden="true"></i> Uma rede que aproxima</p>
+            <h2 id="login-info-titulo">Ajudamos animais a voltar para casa.</h2>
+            <p class="login-info-intro">O sistema aproxima tutores, pessoas que encontraram animais e organizações para tornar o reencontro mais simples.</p>
+
+            <ul class="login-info-funcionalidades">
+                <li>
+                    <span class="login-info-icone"><i class="fas fa-bullhorn" aria-hidden="true"></i></span>
+                    <span><strong>Divulgue e encontre</strong><small>Cadastre animais desaparecidos ou encontrados.</small></span>
+                </li>
+                <li>
+                    <span class="login-info-icone"><i class="fas fa-comments" aria-hidden="true"></i></span>
+                    <span><strong>Converse com a comunidade</strong><small>Troque informações para ajudar cada busca.</small></span>
+                </li>
+                <li>
+                    <span class="login-info-icone"><i class="fas fa-handshake-angle" aria-hidden="true"></i></span>
+                    <span><strong>Conte com as ONGs</strong><small>Organizações podem apoiar os casos e os animais.</small></span>
+                </li>
+            </ul>
+
+            <div class="login-info-estatistica" aria-label="{{ total_animais_recuperados }} {{ 'animal já voltou para casa' if total_animais_recuperados == 1 else 'animais já voltaram para casa' }}, conforme reencontro registrado no sistema">
+                <span class="login-info-estatistica-icone"><i class="fas fa-house" aria-hidden="true"></i></span>
+                <span class="login-info-estatistica-numero">{{ total_animais_recuperados }}</span>
+                <span class="login-info-estatistica-texto">{{ 'animal já voltou para casa' if total_animais_recuperados == 1 else 'animais já voltaram para casa' }}</span>
+                <small>Reencontro registrado no sistema</small>
+            </div>
+        </aside>
+    </div>
+
+    <dialog class="dialog-termos" id="dialog-termos" aria-labelledby="titulo-termos">
+        <div class="termos-conteudo">
+            <h2 id="titulo-termos">Termos e política de privacidade</h2>
+            <p><strong>Dados tratados:</strong> conforme o tipo de cadastro, nome de usuário ou nome da ONG, CNPJ, endereço, telefone, e-mail, senha (que deve ser armazenada protegida, nunca em texto aberto) e informações e fotos de animais que você decidir publicar.</p>
+            <p><strong>Finalidades:</strong> criar e proteger sua conta, permitir contato relacionado aos anúncios e ajudar na divulgação e identificação de animais desaparecidos ou encontrados.</p>
+            <p><strong>Dados da ONG:</strong> nome, CNPJ e endereço são usados para identificar a organização e administrar sua conta; nome e dados de contato podem ser exibidos no perfil ou nos anúncios para permitir comunicação sobre os animais.</p>
+            <p><strong>Fotos e visibilidade:</strong> ao publicar um anúncio, você autoriza a exibição pública das fotos e informações nele incluídas para que outras pessoas possam ajudar na identificação e no reencontro. Evite incluir imagens ou dados de terceiros sem autorização.</p>
+            <p><strong>Base legal e escolha:</strong> o cadastro depende do seu consentimento livre, informado e inequívoco para essas finalidades, nos termos da LGPD. Você pode retirar o consentimento e solicitar acesso, correção ou exclusão dos dados pelo canal de contato do responsável pela plataforma; a retirada pode impedir o uso das funções que dependem desses dados.</p>
+            <p><strong>Uso e proteção:</strong> os dados não devem ser usados para finalidades incompatíveis com as descritas nem divulgados além do necessário para o funcionamento dos anúncios. O responsável pela plataforma deve aplicar medidas de segurança e informar um canal de contato para solicitações sobre privacidade.</p>
+            <p class="termos-nota">Este texto descreve o uso pretendido. O cadastro ainda precisa de integração com um serviço seguro de armazenamento e de identificação do responsável, do prazo de retenção e do canal de contato antes de coletar dados reais.</p>
+            <button type="button" class="login-btn usuario" id="btn-fechar-termos">Fechar</button>
+        </div>
+    </dialog>
+
+    <script src="../static/script.js"></script>
+</body>
+</html>

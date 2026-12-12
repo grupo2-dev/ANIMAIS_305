@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detalhes do Animal</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../static/estilo.css">
+</head>
+
+<body class="pagina-detalhe" data-static-fotos="../static/fotos/" data-visitante="{{ 'true' if session.get('visitante') else 'false' }}" data-origem="{{ request.args.get('origem', '') }}">
+  <nav>
+    <div class="nav-icons">
+      {% if session.get('visitante') %}
+        <a class="nav-icon-btn nav-user-foto" href="/login" aria-label="Entrar ou criar conta">
+          <i class="fas fa-user" aria-hidden="true"></i>
+        </a>
+      {% else %}
+        <button id="btn-user" class="nav-icon-btn nav-user-foto">
+          <img src="https://via.placeholder.com/80/7FE0B0/ffffff?text=U" alt="Usuário">
+        </button>
+        <button id="btn-notif" class="nav-icon-btn nav-notif-btn">
+          <i class="fas fa-bell"></i>
+        </button>
+      {% endif %}
+    </div>
+    <ul>
+      <li><a href="index.html"><i class="fas fa-home"></i> Início</a></li>
+      {% if session.get('visitante') %}
+        <li><a href="/login"><i class="fas fa-user"></i> Entrar ou criar conta</a></li>
+      {% else %}
+        <li><a href="meupet.html"><i class="fas fa-paw"></i> Meu Pet</a></li>
+        <li><a href="chat.html"><i class="fas fa-comments"></i> Chats</a></li>
+        <li><a href="matches.html"><i class="fas fa-heart"></i> Matches</a></li>
+      {% endif %}
+    </ul>
+  </nav>
+
+  <div class="voltar-container">
+    <button id="btn-voltar" class="btn-voltar"><i class="fas fa-arrow-left"></i> Voltar</button>
+  </div>
+
+  <!-- ==================== PAINEL INFORMAÇÕES ==================== -->
+  <main class="detalhe-painel ativo" id="painel-info">
+    <div class="ficha-container">
+
+      <div class="lado-foto">
+        <h2 class="nome-animal-foto">Animal</h2>
+        <div class="foto-principal">
+          <img alt="Foto do animal">
+        </div>
+        <div class="fotos-mini">
+          <img alt="Foto adicional 1">
+          <img alt="Foto adicional 2">
+          <img alt="Foto adicional 3">
+          <img alt="Foto adicional 4">
+        </div>
+        {% if not session.get('visitante') %}
+          <button class="detalhe-contato-btn" id="detalhe-contato-btn" disabled>
+            <i class="fas fa-comments"></i> Entrar em contato
+          </button>
+          <p id="detalhe-contato-status" class="chat-status" role="status" aria-live="polite" hidden></p>
+        {% endif %}
+      </div>
+
+      <div class="lado-info">
+        <div class="bloco campo-full" id="bloco-descricao-anuncio" hidden>
+          <h3 class="bloco-titulo"><i class="fas fa-bullhorn"></i> Descrição do anúncio</h3>
+          <p id="descricao-anuncio"></p>
+        </div>
+
+        <div class="bloco campo-full">
+          <h3 class="bloco-titulo"><i class="fas fa-id-card"></i> Identificação</h3>
+          <div class="bloco-campos">
+            <div class="campo"><label>Nome do Animal</label><input type="text" disabled></div>
+            <div class="campo"><label>Data de Desaparecimento</label><input type="date" disabled></div>
+            <div class="campo campo-full"><label>Última Localização Conhecida</label><input type="text" disabled></div>
+            <div class="campo campo-full"><label>Descrição</label><textarea disabled></textarea></div>
+          </div>
+        </div>
+
+        <div class="bloco">
+          <h3 class="bloco-titulo"><i class="fas fa-paw"></i> Marcas e características</h3>
+          <div class="bloco-campos">
+            <div class="campo"><label>Possui Mancha</label><input type="text" disabled></div>
+            <div class="campo"><label>Parte do Corpo Manchada</label><input type="text" disabled></div>
+            <div class="campo"><label>Cicatriz</label><input type="text" disabled></div>
+            <div class="campo"><label>Local da Cicatriz</label><input type="text" disabled></div>
+          </div>
+        </div>
+
+        <div class="bloco">
+          <h3 class="bloco-titulo"><i class="fas fa-eye"></i> Aparência</h3>
+          <div class="bloco-campos">
+            <div class="campo"><label>Cor dos Olhos</label><input type="text" disabled></div>
+            <div class="campo"><label>Raça</label><input type="text" disabled></div>
+            <div class="campo"><label>Cor Predominante</label><input type="text" disabled></div>
+            <div class="campo"><label>Cor Secundária</label><input type="text" disabled></div>
+            <div class="campo"><label>Formato da Orelha</label><input type="text" disabled></div>
+            <div class="campo"><label>Tamanho do Rabo</label><input type="text" disabled></div>
+            <div class="campo"><label>Tipo de Pelagem</label><input type="text" disabled></div>
+            <div class="campo"><label>Porte</label><input type="text" disabled></div>
+            <div class="campo"><label>É Castrado</label><input type="text" disabled></div>
+          </div>
+        </div>
+
+        <div class="bloco campo-full">
+          <h3 class="bloco-titulo"><i class="fas fa-tag"></i> Coleira</h3>
+          <div class="bloco-campos">
+            <div class="campo"><label>Estava com Coleira</label><input type="text" disabled></div>
+            <div class="campo"><label>Tipo de Coleira</label><input type="text" disabled></div>
+            <div class="campo"><label>Cor da Coleira</label><input type="text" disabled></div>
+            <div class="campo"><label>Escritura na Coleira</label><input type="text" disabled></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="detalhe-areas">
+      <button class="detalhe-area ativa" data-area="info"><i class="fas fa-info-circle"></i><span>Informações</span></button>
+      {% if not session.get('visitante') %}
+        <button class="detalhe-area" data-area="matches"><i class="fas fa-heart"></i><span>Matches</span></button>
+        <button class="detalhe-area" data-area="chats"><i class="fas fa-comments"></i><span>Chats</span></button>
+      {% endif %}
+    </div>
+  </main>
+
+  <script src="../static/script.js"></script>
+</body>
+</html>

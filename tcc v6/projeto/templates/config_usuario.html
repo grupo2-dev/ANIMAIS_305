@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meu perfil</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../static/estilo.css">
+</head>
+<body>
+  <nav>
+    <div class="nav-icons">
+      <button id="btn-user" class="nav-icon-btn nav-user-foto" type="button" aria-label="Abrir menu do usuário">
+        <i class="fas fa-user" aria-hidden="true"></i>
+      </button>
+    </div>
+    <ul>
+      <li><a href="/"><i class="fas fa-home"></i> Início</a></li>
+      <li><a href="/meupet.html"><i class="fas fa-paw"></i> Meu Pet</a></li>
+      <li><a href="/chat.html"><i class="fas fa-comments"></i> Chats</a></li>
+      <li><a href="/matches.html"><i class="fas fa-heart"></i> Matches</a></li>
+    </ul>
+  </nav>
+
+  <div id="area-user" class="area-user">
+    <button id="btn-fechar-user" class="btn-fechar-user" type="button" aria-label="Fechar menu do usuário">
+      <i class="fas fa-times" aria-hidden="true"></i>
+    </button>
+    <div class="area-user-conteudo" data-server-profile>
+      <img class="area-user-foto" alt="Foto do usuário" {% if not usuario.foto_perfil_url %}hidden{% endif %} {% if usuario.foto_perfil_url %}src="{{ usuario.foto_perfil_url }}"{% endif %}>
+      <span class="area-user-inicial" aria-hidden="true" {% if usuario.foto_perfil_url %}hidden{% endif %}>{{ usuario.nome[:1]|upper if usuario.nome else '?' }}</span>
+      <h2 class="area-user-nome">{{ usuario.nome or 'Seu perfil' }}</h2>
+      <p class="area-user-email">{{ usuario.email or 'E-mail não informado' }}</p>
+      <div class="area-user-opcoes">
+        <a class="area-user-opcao" href="/config_usuario.html" aria-current="page"><i class="fas fa-user"></i> Meu perfil</a>
+        <a class="area-user-opcao" href="/meupet.html"><i class="fas fa-paw"></i> Meus animais</a>
+        <a class="area-user-opcao" href="/config_usuario.html"><i class="fas fa-cog"></i> Configurações</a>
+        <a href="/logout" class="area-user-opcao area-user-sair"><i class="fas fa-sign-out-alt"></i> Sair</a>
+      </div>
+    </div>
+  </div>
+
+  <main class="config-container">
+    <header class="config-cabecalho">
+      <span class="config-etiqueta"><i class="fas fa-user-shield" aria-hidden="true"></i> Sua conta</span>
+      <h1>Meu perfil</h1>
+      <p>Atualize suas informações para que outros usuários possam reconhecer e contatar você.</p>
+    </header>
+
+    <section class="config-perfil" aria-labelledby="config-nome">
+      <div class="config-avatar-wrap">
+        <img id="config-foto-perfil" class="config-foto-perfil" alt="Foto do perfil" {% if not usuario.foto_perfil_url %}hidden{% endif %} {% if usuario.foto_perfil_url %}src="{{ usuario.foto_perfil_url }}"{% endif %}>
+        <span id="config-avatar-inicial" class="config-avatar config-avatar-grande" aria-hidden="true" {% if usuario.foto_perfil_url %}hidden{% endif %}>{{ usuario.nome[:1]|upper if usuario.nome else '?' }}</span>
+      </div>
+      <div class="config-perfil-identidade">
+        <span class="config-perfil-tipo">{{ 'Conta de ONG' if usuario.papel == 'ong' else 'Conta de usuário' }}</span>
+        <h2 id="config-nome">{{ usuario.nome or 'Seu perfil' }}</h2>
+        <p id="config-email-display">{{ usuario.email or 'E-mail não informado' }}</p>
+      </div>
+      <span class="config-status"><i class="fas fa-circle" aria-hidden="true"></i> {{ usuario.status|capitalize if usuario.status else 'Status não informado' }}</span>
+    </section>
+
+    <section class="config-dados" aria-labelledby="config-dados-titulo">
+      <div class="config-secao-cabecalho">
+        <div>
+          <h2 id="config-dados-titulo">Seus dados pessoais</h2>
+          <p>Os campos abaixo são salvos na sua conta.</p>
+        </div>
+        <i class="fas fa-id-card" aria-hidden="true"></i>
+      </div>
+      <form id="form-perfil" class="config-form">
+        <div class="config-form-grid">
+          <label class="config-campo" for="perfil-nome">
+            Nome
+            <input id="perfil-nome" name="nome" type="text" maxlength="150" value="{{ usuario.nome or '' }}" autocomplete="name" required>
+          </label>
+          <label class="config-campo" for="perfil-email">
+            E-mail
+            <input id="perfil-email" name="email" type="email" maxlength="150" value="{{ usuario.email or '' }}" autocomplete="email" required>
+          </label>
+          <label class="config-campo" for="perfil-telefone">
+            Telefone <span>(opcional)</span>
+            <input id="perfil-telefone" name="telefone" type="tel" maxlength="30" value="{{ usuario.telefone or '' }}" autocomplete="tel">
+          </label>
+          <label class="config-campo" for="perfil-foto">
+            Foto de perfil <span>(JPEG, PNG ou WEBP; até 3 MB)</span>
+            <input id="perfil-foto" name="foto" type="file" accept="image/jpeg,image/png,image/webp">
+          </label>
+        </div>
+        <p id="perfil-foto-status" class="config-form-ajuda" aria-live="polite"></p>
+        <p id="perfil-form-status" class="config-form-status" role="status" aria-live="polite"></p>
+        <button class="config-salvar" type="submit"><i class="fas fa-save" aria-hidden="true"></i> Salvar alterações</button>
+      </form>
+    </section>
+
+    <aside class="config-aviso">
+      <i class="fas fa-lock" aria-hidden="true"></i>
+      <p>Seu tipo de conta e status são gerenciados pelo sistema. A foto e os dados pessoais ficam vinculados à sua conta.</p>
+    </aside>
+  </main>
+
+  <script src="../static/script.js"></script>
+</body>
+</html>

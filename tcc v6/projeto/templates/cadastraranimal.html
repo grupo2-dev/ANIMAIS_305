@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadastro do animal</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+ <link rel="stylesheet" href="../static/estilo.css">
+</head>
+
+<body class="pagina-cadastro" data-static-fotos="../static/fotos/">
+  <nav>
+    <div class="nav-icons">
+      <button id="btn-user" class="nav-icon-btn nav-user-foto">
+        <img src="https://via.placeholder.com/80/7FE0B0/ffffff?text=U" alt="Usuário">
+      </button>
+      <button id="btn-notif" class="nav-icon-btn nav-notif-btn">
+        <i class="fas fa-bell"></i>
+      </button>
+    </div>
+    <ul>
+      <li><a href="index.html"><i class="fas fa-home"></i> Início</a></li>
+      <li><a href="meupet.html"><i class="fas fa-paw"></i> Meu Pet</a></li>
+      <li><a href="chat.html"><i class="fas fa-comments"></i> Chats</a></li>
+      <li><a href="matches.html"><i class="fas fa-heart"></i> Matches</a></li>
+    </ul>
+  </nav>
+
+  <div class="voltar-container">
+    <button id="btn-voltar" class="btn-voltar"><i class="fas fa-arrow-left"></i> Voltar</button>
+  </div>
+
+  <main class="ficha-container">
+
+    <div class="lado-foto">
+      <h2 class="nome-animal-foto" id="titulo-animal">Novo Animal</h2>
+
+      <div class="foto-principal foto-slot" data-slot="0" title="Clique para adicionar ou trocar a foto principal">
+        <img id="preview-0" src="" alt="Pré-visualização da foto principal">
+        <div class="foto-overlay"><i class="fas fa-camera"></i><span>Adicionar Foto Principal</span></div>
+        <span class="foto-principal-etiqueta"><i class="fas fa-star" aria-hidden="true"></i> Principal</span>
+      </div>
+
+      <div class="fotos-mini" role="group" aria-label="Fotos adicionais">
+        <div class="foto-slot-mini foto-slot" data-slot="1" title="Adicionar mais uma foto">
+          <img id="preview-1" src="" alt="Pré-visualização da foto 2">
+          <div class="foto-overlay-mini"><i class="fas fa-plus"></i></div>
+          <button type="button" class="foto-definir-principal" data-slot="1" aria-label="Definir foto 2 como principal" aria-pressed="false" title="Definir como principal"><i class="fas fa-star" aria-hidden="true"></i></button>
+        </div>
+        <div class="foto-slot-mini foto-slot" data-slot="2" title="Adicionar mais uma foto">
+          <img id="preview-2" src="" alt="Pré-visualização da foto 3">
+          <div class="foto-overlay-mini"><i class="fas fa-plus"></i></div>
+          <button type="button" class="foto-definir-principal" data-slot="2" aria-label="Definir foto 3 como principal" aria-pressed="false" title="Definir como principal"><i class="fas fa-star" aria-hidden="true"></i></button>
+        </div>
+        <div class="foto-slot-mini foto-slot" data-slot="3" title="Adicionar mais uma foto">
+          <img id="preview-3" src="" alt="Pré-visualização da foto 4">
+          <div class="foto-overlay-mini"><i class="fas fa-plus"></i></div>
+          <button type="button" class="foto-definir-principal" data-slot="3" aria-label="Definir foto 4 como principal" aria-pressed="false" title="Definir como principal"><i class="fas fa-star" aria-hidden="true"></i></button>
+        </div>
+        <div class="foto-slot-mini foto-slot" data-slot="4" title="Adicionar mais uma foto">
+          <img id="preview-4" src="" alt="Pré-visualização da foto 5">
+          <div class="foto-overlay-mini"><i class="fas fa-plus"></i></div>
+          <button type="button" class="foto-definir-principal" data-slot="4" aria-label="Definir foto 5 como principal" aria-pressed="false" title="Definir como principal"><i class="fas fa-star" aria-hidden="true"></i></button>
+        </div>
+      </div>
+
+      <p class="foto-principal-status" id="foto-principal-status" role="status" aria-live="polite">A primeira foto será usada como principal no anúncio.</p>
+      <input type="file" id="foto-input" accept="image/jpeg,image/png,image/webp" style="display: none;">
+
+      <div class="dicas-foto" id="dicas-foto"></div>
+      <aside class="aviso-privacidade-fotos" role="note" aria-labelledby="titulo-privacidade-fotos">
+        <h4 id="titulo-privacidade-fotos"><i class="fas fa-shield-alt" aria-hidden="true"></i> Privacidade das fotos</h4>
+        <p>As fotos escolhidas serão associadas ao anúncio. Compartilhe apenas imagens que você tem autorização para publicar e evite mostrar rostos de terceiros, endereços, placas ou outros dados pessoais.</p>
+        <small>Os dados do animal, do caso e o vínculo das fotos são registrados no banco. As imagens ficam no armazenamento do servidor.</small>
+      </aside>
+    </div>
+
+    <div class="lado-info">
+
+      <div class="especie-seletor">
+        <button class="especie-btn ativa" data-especie="gato">
+          <i class="fas fa-cat"></i> Gato
+        </button>
+        <button class="especie-btn" data-especie="cachorro">
+          <i class="fas fa-dog"></i> Cachorro
+        </button>
+      </div>
+
+      <div class="progresso-cadastro">
+        <div class="progresso-header">
+          <span class="progresso-label"><i class="fas fa-clipboard-check"></i> Preenchimento do cadastro</span>
+          <span class="progresso-porcento" id="progresso-porcento">0%</span>
+        </div>
+        <div class="progresso-barra">
+          <div class="progresso-preenchimento" id="progresso-preenchimento"></div>
+        </div>
+      </div>
+
+      <!-- ==================== CAMPOS DO GATO ==================== -->
+      <div id="campos-gato" class="campos-grid">
+
+        <div class="bloco campo-full">
+          <h3 class="bloco-titulo"><i class="fas fa-id-card"></i> Identificação</h3>
+          <div class="bloco-campos">
+            <div class="campo"><label>Nome do Animal</label><input type="text" maxlength="100" placeholder="Animal atende por..."></div>
+            <div class="campo"><label class="label-data">Data de Desaparecimento</label><input type="date"></div>
+            <div class="campo campo-full"><label>Última Localização Conhecida</label><input type="text" placeholder="Ex: Rua das Flores, próximo ao mercado"></div>
+            <div class="campo"><label>Cidade</label><input type="text" maxlength="100" placeholder="Cidade"></div>
+            <div class="campo"><label>Estado (UF)</label><input type="text" maxlength="2" placeholder="UF"></div>
+            <div class="campo campo-full"><label>Descrição</label><textarea maxlength="1000" placeholder="Descreva características, comportamento..."></textarea><span class="contador">0 / 1000</span></div>
+          </div>
+        </div>
+
+        <div class="bloco">
+          <h3 class="bloco-titulo"><i class="fas fa-paw"></i> Marcas e características</h3>
+          <div class="bloco-campos">
+            <div class="campo"><label>Possui Mancha</label>
+              <div class="radio-group">
+                <label><input type="radio" name="mancha-gato" value="sim"> Sim</label>
+                <label><input type="radio" name="mancha-gato" value="nao"> Não</label>
+              </div>
+            </div>
+            <div class="campo"><label>Parte do Corpo Manchada</label>
+              <select><option value="">Selecione...</option><option>Cabeça</option><option>Costas</option><option>Barriga</option><option>Pata Traseira Esquerda</option><option>Pata Traseira Direita</option><option>Pata Frontal Esquerda</option><option>Pata Frontal Direita</option><option>Face</option><option>Boca</option><option>Nariz</option></select>
+            </div>
+            <div class="campo"><label>Cicatriz</label>
+              <div class="radio-group">
+                <label><input type="radio" name="cicatriz-gato" value="sim"> Sim</label>
+                <label><input type="radio" name="cicatriz-gato" value="nao"> Não</label>
+              </div>
+            </div>
+            <div class="campo"><label>Local da Cicatriz</label>
+              <select><option value="">Selecione...</option><option>Cabeça</option><option>Costas</option><option>Barriga</option><option>Pata Traseira Esquerda</option><option>Pata Traseira Direita</option><option>Pata Frontal Esquerda</option><option>Pata Frontal Direita</option><option>Face</option><option>Boca</option><option>Nariz</option></select>
+            </div>
+          </div>
+        </div>
+
+        <div class="bloco">
+          <h3 class="bloco-titulo"><i class="fas fa-eye"></i> Aparência</h3>
+          <div class="bloco-campos">
+            <div class="campo"><label>Cor dos Olhos</label>
+              <select><option value="">Selecione...</option><option>Azul</option><option>Verde</option><option>Amarelo</option><option>Âmbar</option><option>Dourado</option><option>Laranja</option><option>Cobre</option></select>
+            </div>
+            <div class="campo"><label>Raça</label>
+              <select><option value="">Selecione...</option><option>SRD (Sem Raça Definida)</option><option>Siamês</option><option>Persa</option><option>Angorá</option><option>Maine Coon</option><option>Outro</option><option>Não sei</option></select>
+            </div>
+            <div class="campo"><label>Cor Predominante</label>
+              <select><option value="">Selecione...</option><option>Preto</option><option>Branco</option><option>Cinza</option><option>Marrom</option><option>Creme</option><option>Ruivo</option></select>
+            </div>
+            <div class="campo"><label>Cor Secundária</label>
+              <select><option value="">Selecione...</option><option>Não possui</option><option>Preto</option><option>Branco</option><option>Cinza</option><option>Marrom</option><option>Creme</option><option>Ruivo</option></select>
+            </div>
+            <div class="campo"><label>Formato da Orelha</label>
+              <select><option value="">Selecione...</option><option>Eretas</option><option>Dobradas</option><option>Curvadas</option><option>Alargadas</option><option>Lince</option><option>Não sei</option></select>
+            </div>
+            <div class="campo"><label>Tamanho do Rabo</label>
+              <select><option value="">Selecione...</option><option>Longo</option><option>Curto</option><option>Cotoco</option><option>Médio</option><option>Grosso</option><option>Longo Plumoso</option></select>
+            </div>
+            <div class="campo"><label>Tipo de Pelagem</label>
+              <select><option value="">Selecione...</option><option>Curta</option><option>Longa</option><option>Semilonga</option><option>Cacheada</option><option>Ausente</option></select>
+            </div>
+            <div class="campo"><label>Porte</label>
+              <select><option value="">Selecione...</option><option>Pequeno</option><option>Médio</option><option>Grande</option></select>
+            </div>
+            <div class="campo"><label>É Castrado</label>
+              <div class="radio-group">
+                <label><input type="radio" name="castrado-gato" value="sim"> Sim</label>
+                <label><input type="radio" name="castrado-gato" value="nao"> Não</label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bloco campo-full">
+          <h3 class="bloco-titulo"><i class="fas fa-tag"></i> Coleira</h3>
+          <div class="bloco-campos">
+            <div class="campo"><label>Estava com Coleira</label>
+              <div class="radio-group">
+                <label><input type="radio" name="coleira-gato" value="sim"> Sim</label>
+                <label><input type="radio" name="coleira-gato" value="nao"> Não</label>
+              </div>
+            </div>
+            <div class="campo"><label>Tipo de Coleira</label>
+              <select><option value="">Selecione...</option><option>Corpo</option><option>Pescoço</option></select>
+            </div>
+            <div class="campo"><label>Cor da Coleira</label>
+              <select><option value="">Selecione...</option><option>Azul</option><option>Vermelho</option><option>Preto</option><option>Verde</option><option>Amarelo</option><option>Laranja</option><option>Branco</option><option>Rosa</option><option>Roxo</option><option>Marrom</option><option>Cinza</option></select>
+            </div>
+            <div class="campo"><label>Escritura na Coleira</label><input type="text" placeholder="Ex: nome e telefone"></div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ==================== CAMPOS DO CACHORRO ==================== -->
+      <div id="campos-cachorro" class="campos-grid" style="display:none;">
+
+        <div class="bloco campo-full">
+          <h3 class="bloco-titulo"><i class="fas fa-id-card"></i> Identificação</h3>
+          <div class="bloco-campos">
+            <div class="campo"><label>Nome do Animal</label><input type="text" maxlength="100" placeholder="Animal atende por..."></div>
+            <div class="campo"><label class="label-data">Data de Desaparecimento</label><input type="date"></div>
+            <div class="campo campo-full"><label>Última Localização Conhecida</label><input type="text" placeholder="Ex: Rua das Flores, próximo ao mercado"></div>
+            <div class="campo"><label>Cidade</label><input type="text" maxlength="100" placeholder="Cidade"></div>
+            <div class="campo"><label>Estado (UF)</label><input type="text" maxlength="2" placeholder="UF"></div>
+            <div class="campo campo-full"><label>Descrição</label><textarea maxlength="1000" placeholder="Descreva características, comportamento..."></textarea><span class="contador">0 / 1000</span></div>
+          </div>
+        </div>
+
+        <div class="bloco">
+          <h3 class="bloco-titulo"><i class="fas fa-paw"></i> Marcas e características</h3>
+          <div class="bloco-campos">
+            <div class="campo"><label>Possui Mancha</label>
+              <div class="radio-group">
+                <label><input type="radio" name="mancha-cao" value="sim"> Sim</label>
+                <label><input type="radio" name="mancha-cao" value="nao"> Não</label>
+              </div>
+            </div>
+            <div class="campo"><label>Parte do Corpo Manchada</label>
+              <select><option value="">Selecione...</option><option>Cabeça</option><option>Costas</option><option>Barriga</option><option>Pata Traseira Esquerda</option><option>Pata Traseira Direita</option><option>Pata Frontal Esquerda</option><option>Pata Frontal Direita</option><option>Face</option><option>Boca</option><option>Nariz</option></select>
+            </div>
+            <div class="campo"><label>Cicatriz</label>
+              <div class="radio-group">
+                <label><input type="radio" name="cicatriz-cao" value="sim"> Sim</label>
+                <label><input type="radio" name="cicatriz-cao" value="nao"> Não</label>
+              </div>
+            </div>
+            <div class="campo"><label>Local da Cicatriz</label>
+              <select><option value="">Selecione...</option><option>Cabeça</option><option>Costas</option><option>Barriga</option><option>Pata Traseira Esquerda</option><option>Pata Traseira Direita</option><option>Pata Frontal Esquerda</option><option>Pata Frontal Direita</option><option>Face</option><option>Boca</option><option>Nariz</option></select>
+            </div>
+          </div>
+        </div>
+
+        <div class="bloco">
+          <h3 class="bloco-titulo"><i class="fas fa-eye"></i> Aparência</h3>
+          <div class="bloco-campos">
+            <div class="campo"><label>Cor dos Olhos</label>
+              <select><option value="">Selecione...</option><option>Azul</option><option>Verde</option><option>Amarelo</option><option>Âmbar</option><option>Dourado</option><option>Laranja</option><option>Cobre</option></select>
+            </div>
+            <div class="campo"><label>Raça</label>
+              <select><option value="">Selecione...</option><option>SRD (Vira-lata)</option><option>Shih Tzu</option><option>Yorkshire</option><option>Spitz Alemão</option><option>Lhasa Apso</option><option>Golden Retriever</option><option>Pinscher</option><option>Dachshund</option><option>Pug</option><option>Maltês</option><option>Poodle</option><option>Buldogue Francês</option><option>Labrador</option><option>Pastor Alemão</option><option>Rottweiler</option><option>Beagle</option><option>Cocker Spaniel</option><option>Outro</option></select>
+            </div>
+            <div class="campo"><label>Cor Predominante</label>
+              <select><option value="">Selecione...</option><option>Preto</option><option>Branco</option><option>Cinza</option><option>Marrom</option><option>Creme</option><option>Ruivo</option><option>Dourado</option><option>Tigrado</option></select>
+            </div>
+            <div class="campo"><label>Cor Secundária</label>
+              <select><option value="">Selecione...</option><option>Não possui</option><option>Preto</option><option>Branco</option><option>Cinza</option><option>Marrom</option><option>Creme</option><option>Ruivo</option><option>Dourado</option><option>Tigrado</option></select>
+            </div>
+            <div class="campo"><label>Formato da Orelha</label>
+              <select><option value="">Selecione...</option><option>Eretas</option><option>Semi-eretas</option><option>Caídas</option><option>Dobradas</option><option>Curvadas</option><option>Alargadas</option><option>Não sei</option></select>
+            </div>
+            <div class="campo"><label>Tamanho do Rabo</label>
+              <select><option value="">Selecione...</option><option>Longo</option><option>Curto</option><option>Cotoco</option><option>Médio</option><option>Grosso</option><option>Enrolado</option><option>Longo Plumoso</option></select>
+            </div>
+            <div class="campo"><label>Tipo de Pelagem</label>
+              <select><option value="">Selecione...</option><option>Curta</option><option>Longa</option><option>Semilonga</option><option>Cacheada</option><option>Ausente</option></select>
+            </div>
+            <div class="campo"><label>Porte</label>
+              <select><option value="">Selecione...</option><option>Pequeno</option><option>Médio</option><option>Grande</option></select>
+            </div>
+            <div class="campo"><label>É Castrado</label>
+              <div class="radio-group">
+                <label><input type="radio" name="castrado-cao" value="sim"> Sim</label>
+                <label><input type="radio" name="castrado-cao" value="nao"> Não</label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bloco campo-full">
+          <h3 class="bloco-titulo"><i class="fas fa-tag"></i> Coleira</h3>
+          <div class="bloco-campos">
+            <div class="campo"><label>Estava com Coleira</label>
+              <div class="radio-group">
+                <label><input type="radio" name="coleira-cao" value="sim"> Sim</label>
+                <label><input type="radio" name="coleira-cao" value="nao"> Não</label>
+              </div>
+            </div>
+            <div class="campo"><label>Tipo de Coleira</label>
+              <select><option value="">Selecione...</option><option>Corpo</option><option>Pescoço</option></select>
+            </div>
+            <div class="campo"><label>Cor da Coleira</label>
+              <select><option value="">Selecione...</option><option>Azul</option><option>Vermelho</option><option>Preto</option><option>Verde</option><option>Amarelo</option><option>Laranja</option><option>Branco</option><option>Rosa</option><option>Roxo</option><option>Marrom</option><option>Cinza</option></select>
+            </div>
+            <div class="campo"><label>Escritura na Coleira</label><input type="text" placeholder="Ex: nome e telefone"></div>
+          </div>
+        </div>
+
+      </div>
+
+      <button class="btn-salvar"><i class="fas fa-save"></i> Salvar Animal</button>
+    </div>
+  </main>
+
+  <script src="../static/script.js"></script>
+</body>
+</html>

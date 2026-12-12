@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Matches</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../static/estilo.css">
+</head>
+<body class="pagina-matches" data-static-fotos="../static/fotos/">
+
+  <nav>
+    <div class="nav-icons">
+      <button id="btn-user" class="nav-icon-btn nav-user-foto">
+        <img src="https://via.placeholder.com/80/7FE0B0/ffffff?text=U" alt="Usuário">
+      </button>
+      <button id="btn-notif" class="nav-icon-btn nav-notif-btn">
+        <i class="fas fa-bell"></i>
+      </button>
+    </div>
+    <ul>
+      <li><a href="index.html"><i class="fas fa-home"></i> Início</a></li>
+      <li><a href="meupet.html"><i class="fas fa-paw"></i> Meu Pet</a></li>
+      <li><a href="chat.html"><i class="fas fa-comments"></i> Chats</a></li>
+      <li><a href="matches.html"><i class="fa-solid fa-magnifying-glass"></i> Matches</a></li>
+    </ul>
+  </nav>
+
+  <div id="area-user" class="area-user">
+    <button id="btn-fechar-user" class="btn-fechar-user"><i class="fas fa-times"></i></button>
+    <div class="area-user-conteudo">
+      <img src="https://via.placeholder.com/160/7FE0B0/ffffff?text=Foto" alt="Foto" class="area-user-foto">
+      <h2 class="area-user-nome">Nome do Usuário</h2>
+      <p class="area-user-email">usuario@email.com</p>
+      <div class="area-user-opcoes">
+        <button class="area-user-opcao"><i class="fas fa-user"></i> Meu perfil</button>
+        <button class="area-user-opcao"><i class="fas fa-paw"></i> Meus animais</button>
+        <button class="area-user-opcao"><i class="fas fa-cog"></i> Configurações</button>
+        <button class="area-user-opcao area-user-sair"><i class="fas fa-sign-out-alt"></i> Sair</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="dropdown-notif" class="notif-dropdown">
+    <h3 class="notif-titulo"><i class="fas fa-bell"></i> Notificações</h3>
+    <p class="notif-texto">Nenhuma notificação recente :(</p>
+    <p class="notif-sub">Ainda não encontramos nenhum animal por perto.<br>Vamos continuar procurando juntos! <i class="fas fa-paw"></i></p>
+  </div>
+
+  <main class="matches-layout">
+    <section class="match-area" aria-labelledby="matches-titulo">
+      <div class="match-header">
+        <h1 id="matches-titulo"><i class="fa-solid fa-search" aria-hidden="true"></i> Matches</h1>
+        <p>Compare seus anúncios ativos com animais da mesma espécie em situações opostas: desaparecidos e resgatados. Os resultados são sugestões para ajudar na busca; confira os detalhes de cada animal.</p>
+      </div>
+
+      <div id="match-lista-principal" class="match-lista-principal"></div>
+    </section>
+
+    <aside class="mensagem-carinho" aria-labelledby="mensagem-carinho-titulo">
+      <div class="mensagem-carinho-icone" aria-hidden="true"><i class="fas fa-heart"></i></div>
+      <h2 id="mensagem-carinho-titulo">Palavras de carinho</h2>
+      <p class="mensagem-carinho-intro">Lembretes gentis para melhorar seu dia.</p>
+      <p id="mensagem-carinho-texto" class="mensagem-carinho-texto" aria-live="off"></p>
+      <span id="mensagem-carinho-autor" class="mensagem-carinho-autor" hidden></span>
+      <span class="mensagem-carinho-detalhe" aria-hidden="true"><i class="fas fa-sparkles"></i> Vai dar tudo certo!</span>
+    </aside>
+  </main>
+
+  <dialog class="ong-dialog" id="modal-intermediacao">
+    <form id="form-intermediacao">
+      <input id="intermediacao-match-id" type="hidden">
+      <div class="ong-dialog-cabecalho">
+        <div><p class="ong-sobretitulo">APOIO SEGURO</p><h2>Solicitar intermediação</h2></div>
+        <button type="button" class="ong-dialog-fechar" id="fechar-intermediacao" aria-label="Fechar">×</button>
+      </div>
+      <label>ONG parceira<select id="intermediacao-ong" required><option value="">Carregando ONGs...</option></select></label>
+      <label>Motivo da solicitação<input id="intermediacao-motivo" maxlength="300" required placeholder="Conte brevemente como a ONG pode ajudar"></label>
+      <label>Observações<textarea id="intermediacao-observacoes" maxlength="1000" rows="3"></textarea></label>
+      <p class="ong-erro" id="intermediacao-erro" role="alert" hidden></p>
+      <div class="ong-dialog-acoes"><button type="button" class="ong-botao-secundario" id="cancelar-intermediacao">Cancelar</button><button type="submit" class="ong-botao-principal">Enviar solicitação</button></div>
+    </form>
+  </dialog>
+
+  <script src="../static/script.js"></script>
+</body>
+</html>
